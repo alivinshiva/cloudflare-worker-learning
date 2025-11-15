@@ -2,13 +2,14 @@
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "todo-app",
   "main": "src/index.ts",
-  "compatibility_date": "2025-11-12"
+  "compatibility_date": "2025-11-12",
+  // "compatibility_flags": ["nodejs_compat"],
   // "compatibility_flags": [
   //   "nodejs_compat"
   // ],
-  // "vars": {
-  //   "MY_VAR": "my-variable"
-  // },
+  "vars": {
+    "DATABASE_URL": "prisma://accelerate.prisma-data.net/?api_key=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqd3RfaWQiOjEsInNlY3VyZV9rZXkiOiJza19PQVpHaVg5ay1xeHBRZ0t0MVNZQU4iLCJhcGlfa2V5IjoiMDFLOVlCV0hFSFpSQ1g0VkY0TVQwUVlQWFoiLCJ0ZW5hbnRfaWQiOiJkY2NjYjFiMjM5YTNhOTk3YTk2MDE4MzJhM2MwNjRmNmY3ZGRmMWRiMzE0ZWUzODkyYzBmNDg4MjU5YWY0ZTA0IiwiaW50ZXJuYWxfc2VjcmV0IjoiNjAxMGRiZjMtNDg4NC00MjE0LWEwMzUtZjY1NWRiZmY2MTYyIn0.G3CPjCLWR4FsgD8fI7-cgYfmGc6UiRpRNXs51cQwwyY"
+  },
   // "kv_namespaces": [
   //   {
   //     "binding": "MY_KV_NAMESPACE",
@@ -31,8 +32,20 @@
   // "ai": {
   //   "binding": "AI"
   // },
-  // "observability": {
-  //   "enabled": true,
-  //   "head_sampling_rate": 1
-  // }
+  //{
+  "observability": {
+    "enabled": false,
+    "head_sampling_rate": 1,
+    "logs": {
+      "enabled": true,
+      "head_sampling_rate": 1,
+      "persist": true,
+      "invocation_logs": true
+    },
+    "traces": {
+      "enabled": false,
+      "persist": true,
+      "head_sampling_rate": 1
+    }
+  }
 }
